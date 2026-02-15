@@ -1,0 +1,39 @@
+# GPTQ Quantization Configuration
+# See README.md for parameter descriptions
+
+# Model settings
+model:
+  name_or_path: "facebook/opt-125m"       # HuggingFace model ID or local path
+  revision: null                            # Model revision (branch, tag, or commit hash)
+  trust_remote_code: false                  # Whether to trust remote code from the Hub
+
+# Quantization parameters
+quantization:
+  bits: 4                                   # Bit width: 2, 3, 4, or 8
+  group_size: 128                           # Group size for quantization (-1 for per-column)
+  damp_percent: 0.1                         # Hessian diagonal dampening percentage (0 < x < 1)
+  desc_act: false                           # Activation ordering (improves quality, slower inference)
+  act_group_aware: true                     # Group-aware activation reordering (when desc_act=false)
+  sym: true                                 # Symmetric quantization
+  true_sequential: true                     # Sequential layer-wise quantization within blocks
+  format: "gptq"                            # Weight format: "gptq" or "gptq_v2"
+  backend: null                             # GPTQ kernel backend (null for auto-detection)
+
+# Calibration dataset settings
+calibration:
+  dataset: "wikitext2"                      # Dataset: "wikitext2", "c4", "c4-new", or list of strings
+  nsamples: 128                             # Number of calibration samples
+  seed: 0                                   # Random seed for reproducibility
+  batch_size: 1                             # Batch size for calibration
+  max_seq_length: null                      # Override model's max sequence length (null = auto)
+
+# Output settings
+output:
+  save_dir: "./quantized_model"             # Directory to save the quantized model
+  max_shard_size: "10GB"                    # Maximum checkpoint shard size
+  safe_serialization: true                  # Use safetensors format
+
+# Evaluation settings (optional)
+evaluation:
+  run_eval: false                           # Run perplexity evaluation after quantization
+  eval_dataset: "wikitext2"                 # Evaluation dataset
